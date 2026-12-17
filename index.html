@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Para la mas linda y tierna persona en el mundo, para la persona que ilumina mis dias</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Playfair+Display:ital,wght@0,400;1,400;1,700&display=swap" rel="stylesheet">
+
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
+
         body, html {
             height: 100%;
             width: 100%;
@@ -18,38 +18,12 @@
             color: white;
         }
 
-        .video-wapper {
+        .video-wrapper {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             z-index: -1;
             pointer-events: none;
             overflow: hidden;
-        }
-
-         .pixel-entry {
-            opacity: 0;
-            animation: pixelBurn 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-            will-change: transform, opacity, filter;
-        }
-
-        @keyframes pixelBurn {
-            0% {
-                opacity: 0;
-                transform: scale(1.05);
-                filter: brightness(5) blur(10px) contrast(2);
-            }
-            30% {
-                opacity: 1;
-                filter: brightness(2) blur(4px) contrast(1.5);
-            }
-            100% {
-                opacity: 1;
-                transform: scale(1);
-                filter: brightness(1) blur(0) contrast(1);
-            }
         }
 
         video {
@@ -59,79 +33,131 @@
             position: absolute;
             top: 0;
             left: 0;
-            filter: blur(2px) brightness(0.4); 
+            filter: blur(2px) brightness(0.4);
             transform: scale(1.1);
         }
 
-        /* Contenido Centralizado */
+        /* Entrada */
+        .pixel-entry {
+            opacity: 0;
+            animation: pixelBurn 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            will-change: transform, opacity, filter;
+        }
+
+        @keyframes pixelBurn {
+            0%   { opacity: 0; transform: scale(1.05); filter: brightness(5) blur(10px) contrast(2); }
+            30%  { opacity: 1; filter: brightness(2) blur(4px) contrast(1.5); }
+            100% { opacity: 1; transform: scale(1); filter: brightness(1) blur(0) contrast(1); }
+        }
+
+        /* Contenido */
         .container {
             position: relative;
             height: 100vh;
+            height: 100dvh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 0 20px;
+            padding: 0 24px;
             z-index: 1;
         }
 
-        h2 {
+        .kicker {
             font-size: 0.8rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            font-weight: 500;
+            opacity: 0.85;
+            margin-bottom: 0.4rem;
+        }
+
+        .year {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
             font-weight: 700;
-            line-height: 1.4;
+            font-size: clamp(5rem, 18vw, 10rem);
+            line-height: 1;
+            text-shadow: 0 0 40px rgba(255, 140, 170, 0.45);
+        }
+
+        .together {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: clamp(1.3rem, 3.5vw, 2rem);
+            margin-bottom: 2rem;
+        }
+
+        .since {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            opacity: 0.7;
+            margin-bottom: 0.5rem;
         }
 
         #contador {
             font-family: 'Playfair Display', serif;
-            font-size: 3.5rem; /* Reducido un poco para que quepa más texto */
-            margin-bottom: 0.5rem;
-            line-height: 1.1;
+            font-size: 1.5rem;
+            line-height: 1.3;
+            max-width: 900px;
+            margin-bottom: 2rem;
         }
 
         .promise {
             font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
+            font-size: 1.4rem;
             font-style: italic;
-            max-width: 800px;
-            line-height: 1.2;
-            margin-bottom: 2.5rem;
+            max-width: 700px;
+            line-height: 1.3;
             font-weight: 400;
+            opacity: 0.9;
         }
 
-        /* Botones */
-        .btn-container {
-            display: flex;
-            gap: 15px;
-            width: 100%;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 14px 30px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            min-width: 260px;
-            border: 2px solid white;
-            transition: 0.3s;
-        }
-
-        .btn-white {
-            background-color: white;
-            color: black;
-        }
-
-        .btn-outline {
-            background-color: transparent;
+        /* Botón de wallpaper: solo icono, en la esquina */
+        .corner-btn {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            z-index: 5;
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.55);
+            background: rgba(0, 0, 0, 0.25);
             color: white;
-            cursor: default;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            opacity: 0.7;
+            transition: opacity 0.25s, transform 0.25s, background 0.25s;
+        }
+
+        .corner-btn:hover,
+        .corner-btn:focus-visible {
+            opacity: 1;
+            transform: scale(1.08);
+            background: rgba(255, 255, 255, 0.18);
+            outline: none;
+        }
+
+        .corner-btn svg { width: 18px; height: 18px; }
+
+        /* Corazones: un solo momento al cargar */
+        .heart {
+            position: fixed;
+            bottom: -30px;
+            z-index: 0;
+            color: #ff8fab;
+            pointer-events: none;
+            opacity: 0;
+            animation: rise linear forwards;
+        }
+
+        @keyframes rise {
+            0%   { opacity: 0; transform: translateY(0) scale(0.8); }
+            15%  { opacity: 0.9; }
+            100% { opacity: 0; transform: translateY(-110vh) scale(1.2); }
         }
 
         /* Footer */
@@ -144,40 +170,24 @@
             padding: 0 30px;
             font-size: 0.6rem;
             opacity: 0.6;
+            z-index: 1;
         }
 
-        /* AJUSTES PARA MOBILE */
         @media (max-width: 768px) {
-            #contador {
-                font-size: 2.2rem; /* Más pequeño para que entren todas las unidades */
-            }
-
-            .promise {
-                font-size: 1.3rem;
-                margin-bottom: 2rem;
-            }
-
-            .btn-container {
-                flex-direction: column;
-                align-items: center;
-                gap: 10px;
-            }
-
-            .btn {
-                min-width: 80%;
-            }
-
-            h2 {
-                letter-spacing: 2px;
-                font-size: 0.7rem;
-            }
-
+            #contador { font-size: 1.15rem; }
+            .promise { font-size: 1.15rem; }
+            .corner-btn { top: 14px; right: 14px; }
             footer {
                 flex-direction: column;
                 align-items: center;
                 gap: 5px;
                 bottom: 10px;
             }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pixel-entry { animation: none; opacity: 1; }
+            .heart { display: none; }
         }
     </style>
 </head>
@@ -189,29 +199,35 @@
         </video>
     </div>
 
+    <a href="wallpaper.html" class="corner-btn" aria-label="Wallpaper" title="Wallpaper">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <circle cx="9" cy="10" r="1.8"/>
+            <path d="M21 16l-5-5-8 9"/>
+        </svg>
+    </a>
+
     <div class="container pixel-entry">
-        <h2>Tiempo desde que conocí a la mejor persona del mundo:</h2>
-        
+        <p class="kicker">Feliz aniversario</p>
+        <h1 class="year">1 año</h1>
+        <p class="together">a tu lado</p>
+
+        <p class="since">Tiempo desde que conocí a la mejor persona del mundo</p>
         <div id="contador">Cargando...</div>
-        
+
         <p class="promise">si conozco el amor, es gracias a ti..</p>
-
-        <div class="btn-container">
-            <a href="wallpaper.html" class="btn btn-outline">wallpaper</a>
-        </div>
-
     </div>
 
     <footer>
         <div>Para la mas linda persona del mundo</div>
-        <div style="font-weight: bold;"><3</div>
+        <div style="font-weight: bold;">&lt;3</div>
     </footer>
 
     <script>
         function updateCounter() {
             const startDate = new Date('2025-12-16T20:10:00');
             const now = new Date();
-            
+
             let years = now.getFullYear() - startDate.getFullYear();
             let months = now.getMonth() - startDate.getMonth();
             let days = now.getDate() - startDate.getDate();
@@ -219,7 +235,6 @@
             let minutes = now.getMinutes() - startDate.getMinutes();
             let seconds = now.getSeconds() - startDate.getSeconds();
 
-            // <a href="/lista.html" class="btn btn-white">Lista de cosas en común</a>
             if (seconds < 0) { seconds += 60; minutes--; }
             if (minutes < 0) { minutes += 60; hours--; }
             if (hours < 0) { hours += 24; days--; }
@@ -230,12 +245,11 @@
             }
             if (months < 0) { months += 12; years--; }
 
-            // Cálculo de semanas a partir de los días restantes
             let weeks = Math.floor(days / 7);
             days = days % 7;
 
             let result = [];
-            
+
             if (years > 0) result.push(years + (years === 1 ? " año" : " años"));
             if (months > 0) result.push(months + (months === 1 ? " mes" : " meses"));
             if (weeks > 0) result.push(weeks + (weeks === 1 ? " semana" : " semanas"));
@@ -244,29 +258,35 @@
             if (minutes > 0) result.push(minutes + (minutes === 1 ? " min" : " mins"));
             if (seconds > 0) result.push(seconds + " seg");
 
-            // Si el arreglo está vacío (es justo el momento exacto)
             const text = result.length > 0 ? result.join(", ") : "0 seg";
             document.getElementById('contador').innerText = text;
         }
 
-        // Actualizar cada segundo para ver los cambios en tiempo real
         setInterval(updateCounter, 1000);
         updateCounter();
 
+        // Corazones al cargar (una sola vez)
+        (function hearts() {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            for (let i = 0; i < 16; i++) {
+                const h = document.createElement('span');
+                h.className = 'heart';
+                h.textContent = '\u2665';
+                h.style.left = Math.random() * 100 + 'vw';
+                h.style.fontSize = (14 + Math.random() * 18) + 'px';
+                h.style.animationDuration = (6 + Math.random() * 6) + 's';
+                h.style.animationDelay = (1 + Math.random() * 4) + 's';
+                document.body.appendChild(h);
+                h.addEventListener('animationend', () => h.remove());
+            }
+        })();
+
         window.addEventListener('load', () => {
             const video = document.getElementById('bgVideo');
-            if(video) {
-                video.play().catch(error => console.log("Auto-play prevenido."));
+            if (video) {
+                video.play().catch(() => console.log("Auto-play prevenido."));
             }
         });
     </script>
 </body>
-
 </html>
-
-
-
-
-
-
-
