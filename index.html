@@ -122,6 +122,7 @@
 
         /* Wallpaper: solo un icono en la esquina */
         .esquina {
+            z-index: 5;
             position: fixed;
             top: 18px;
             right: 18px;
@@ -137,20 +138,32 @@
         .esquina:hover, .esquina:focus-visible { opacity: 1; outline: none; }
         .esquina svg { width: 24px; height: 24px; }
 
-        .firma {
+
+        /* Corazones a mano alzada */
+        .corazon {
             position: fixed;
-            bottom: 16px;
-            left: 0;
-            width: 100%;
-            text-align: center;
-            font-size: 1.2rem;
-            color: var(--tinta-suave);
+            bottom: -50px;
+            z-index: 0;
+            pointer-events: none;
             opacity: 0;
-            animation: aparece 1.6s ease 5s forwards;
+            fill: none;
+            stroke: var(--tinta);
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            animation: sube linear forwards;
+        }
+
+        @keyframes sube {
+            0%   { opacity: 0; transform: translate(0, 0) rotate(var(--giro)); }
+            12%  { opacity: 0.8; }
+            50%  { transform: translate(var(--desvio), -55vh) rotate(calc(var(--giro) * -1)); }
+            100% { opacity: 0; transform: translate(calc(var(--desvio) * -1), -115vh) rotate(var(--giro)); }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .escribe, .firma { animation: none; opacity: 1; }
+            .escribe { animation: none; opacity: 1; }
+            .corazon { display: none; }
             .subrayado path { animation: none; stroke-dashoffset: 0; }
         }
     </style>
@@ -184,8 +197,6 @@
 
         <p class="frase escribe d3">si conozco el amor, es gracias a ti..</p>
     </main>
-
-    <p class="firma">para ti, siempre</p>
 
     <script>
         function updateCounter() {
@@ -226,6 +237,34 @@
 
         setInterval(updateCounter, 1000);
         updateCounter();
+
+
+        // Corazones hechos a mano, suben una sola vez
+        (function corazones() {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const trazos = [
+                'M12 21 C 5 15, 2 11, 3.5 7 C 5 3.5, 10 3.5, 12 8 C 14 3, 19.5 3.8, 20.5 8 C 21.5 12, 17 16, 11.5 21.3',
+                'M11.5 20.5 C 6 16, 2.5 12.5, 4 8 C 5.5 4.2, 10.5 4.5, 12.3 8.6 C 14.5 4, 20 5, 20.2 9.4 C 20.4 13.5, 15.5 17.5, 12.4 21'
+            ];
+            const ns = 'http://www.w3.org/2000/svg';
+            for (let i = 0; i < 12; i++) {
+                const svg = document.createElementNS(ns, 'svg');
+                svg.setAttribute('viewBox', '0 0 24 24');
+                svg.setAttribute('class', 'corazon');
+                const path = document.createElementNS(ns, 'path');
+                path.setAttribute('d', trazos[i % 2]);
+                svg.appendChild(path);
+                const tam = 22 + Math.random() * 26;
+                svg.style.width = svg.style.height = tam + 'px';
+                svg.style.left = (5 + Math.random() * 90) + 'vw';
+                svg.style.setProperty('--giro', (Math.random() * 30 - 15) + 'deg');
+                svg.style.setProperty('--desvio', (Math.random() * 60 - 30) + 'px');
+                svg.style.animationDuration = (9 + Math.random() * 6) + 's';
+                svg.style.animationDelay = (3.5 + Math.random() * 6) + 's';
+                svg.addEventListener('animationend', () => svg.remove());
+                document.body.appendChild(svg);
+            }
+        })();
 
         window.addEventListener('load', () => {
             const video = document.getElementById('bgVideo');
