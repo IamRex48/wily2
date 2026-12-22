@@ -120,6 +120,27 @@
             transform: rotate(-1deg);
         }
 
+        .wrapped-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45em;
+            margin-top: 1.35rem;
+            padding: 0.55em 1.35em;
+            border: 1px solid rgba(246, 236, 214, 0.7);
+            border-radius: 999px;
+            color: var(--tinta);
+            background: rgba(5, 5, 5, 0.34);
+            font-size: clamp(1.25rem, 3vw, 1.7rem);
+            text-decoration: none;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        .wrapped-link:hover, .wrapped-link:focus-visible {
+            background: rgba(246, 236, 214, 0.16);
+            transform: translateY(-2px);
+            outline: 2px solid var(--tinta);
+            outline-offset: 3px;
+        }
+
         /* Wallpaper: solo un icono en la esquina */
         .esquina {
             z-index: 5;
@@ -196,6 +217,7 @@
         <div id="contador" class="escribe d2">...</div>
 
         <p class="frase escribe d3">si conozco el amor, es gracias a ti..</p>
+        <a class="wrapped-link escribe d4" href="./wrapped.html" target="_blank" rel="noopener">Wrap it <span aria-hidden="true">↗</span></a>
     </main>
 
     <script>
