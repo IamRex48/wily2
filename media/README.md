@@ -1,0 +1,1 @@
+Add the background song here as `cancion.mp3` so the path used by wrapped.html resolves to `media/cancion.mp3`. Keep the filename lowercase and exact. The page already references two additional audio files in this folder: `love-zoe.mp3` and `lo-mejor.mp3`.
